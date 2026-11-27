@@ -160,6 +160,12 @@ migration/regeneration + missing-app scan — migration once corrupted a tile mi
 `ConfigurationManager` init (Dock reconcile + watch), and `main.swift` diagnostics-log trim.
 `TestEnvironmentTests` asserts the flag is true so the guard can't silently regress.
 
+**Never trap on missing config in the launch path (2026-11-27, PR #46).** Anything `main.swift` reaches
+before the run loop runs in the test host too, and Debug/CI builds carry no release-only keys. A
+Debug-only `assertionFailure` on a missing SDK token killed the host before any test ran. CI then shows
+only "Early unexpected exit, operation never finished bootstrapping" and `TEST FAILED`, with no failing
+test: read that as "the dev app crashed at launch". A missing key no-ops, as Firebase does without its plist.
+
 ## CI
 
 Unit tests run in GitHub Actions (`ci.yml`) on **two hosts**: macos-26, where the project is
