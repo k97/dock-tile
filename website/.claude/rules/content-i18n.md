@@ -80,8 +80,11 @@
   item's version equals `siteConfig.latestVersion`; CI writes both in one commit. Both the hero and
   the Download section's `page` variant (muted tokens) show it.
 - **Footer (owner, 2026-11-21, the studio's own footer layout)** — on every page, inside a
-  signature-dark inset band like the Dock Lock band (2026-11-22; the theme switcher is white-on-dark): the studio mark +
-  "Happy Machines Company" + "Products for the everyday." (the studio site's own line), then three
+  signature-dark inset band like the Dock Lock band (2026-11-22; the theme switcher is white-on-dark): the
+  owner's site "rkarthik.co" (`siteConfig.ownerName` / `ownerUrl`, linked through `withReferral`) with
+  "Happy Machines Company" as its subtitle and the owner's "K." badge above (`OwnerMark`, inline SVG from
+  rkarthik.co with its green swapped for the Dock Tile logo's own orange (#FA491B, 50% opaque at the top to solid at the bottom, like its dome), glassy with `button-gloss`'s gradient and the 1 px `white/10` hairline; grey and dimmed at rest, and on hover it lights up like an LED (colour and an orange glow ramp up over 0.8 s, the gradient climbing from the bottom, and dim the same way on leave; two stacked copies, the colour one behind a full-height soft mask; a glow on the masked layer would be cut, so it sits on the wrapper);
+  owner, 2026-12-01; the studio mark and tagline are gone), then three
   columns — **Dock Tile** (Features · Dock Lock · What's new · FAQ · Download), **Resources** (GitHub ·
   Request a feature · Report a bug · Contact), **Company** (About · Spades Audio · Privacy ·
   Terms) — then "© YYYY, Made with 🧡 for macOS" (lucide `Heart`, orange fill, accessible name

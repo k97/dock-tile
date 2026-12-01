@@ -124,7 +124,6 @@ const marketingBase = {
   footerContact: "Contact",
   footerCompany: "Company",
   footerAbout: "About",
-  footerStudioTagline: "Products for the everyday.", // the studio site's own line
   footerMadeWithA: "Made with", // © YYYY, Made with ♥ for macOS
   footerMadeWithB: "for macOS",
   footerLove: "love", // the heart's accessible name
@@ -379,7 +378,6 @@ const marketingZh = {
   footerContact: "联系我们",
   footerCompany: "公司",
   footerAbout: "关于",
-  footerStudioTagline: "为日常而做的产品。",
   footerMadeWithA: "用",
   footerMadeWithB: "为macOS打造",
   footerLove: "爱",

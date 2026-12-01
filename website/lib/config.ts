@@ -25,8 +25,11 @@ export const siteConfig = {
   // Meta — primary domain (docktile.rkarthik.co is retained as a redirecting
   // alias; shipped apps' Sparkle feed URL still points at it, so never drop it)
   siteUrl: "https://docktile.app",
-  // The studio that makes Dock Tile — author/publisher in JSON-LD and the
-  // footer's studio block.
+  // The studio that makes Dock Tile — author/publisher in JSON-LD, the footer's
+  // About link and (as its subtitle) the footer's signature block.
   authorName: "Happy Machines Company",
   authorUrl: "https://happymachines.company",
+  // The owner's own site: the footer's signature block (owner, 2026-12-01).
+  ownerName: "rkarthik.co",
+  ownerUrl: "https://rkarthik.co",
 };

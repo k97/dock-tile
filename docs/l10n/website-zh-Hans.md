@@ -122,7 +122,6 @@ zh-Hans: every row is `needs_review` until a native speaker checks it.
 | `marketing.footerContact` | Contact | 联系我们 | needs_review |  |
 | `marketing.footerCompany` | Company | 公司 | needs_review |  |
 | `marketing.footerAbout` | About | 关于 | needs_review |  |
-| `marketing.footerStudioTagline` | Products for the everyday. | 为日常而做的产品。 | needs_review |  |
 | `marketing.footerMadeWithA` | Made with | 用 | needs_review |  |
 | `marketing.footerMadeWithB` | for macOS | 为macOS打造 | needs_review |  |
 | `marketing.footerLove` | love | 爱 | needs_review |  |
