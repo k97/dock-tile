@@ -13,7 +13,7 @@ import { HeroVeil } from "@/components/hero-veil";
 import { HERO_BG, HERO_BG_DARK } from "@/lib/assets";
 import { latestReleaseDate } from "@/lib/latest-release";
 
-/** The homepage, shared by "/" and "/zh-Hans" (the route's locale picks the copy). */
+/** The homepage, shared by "/" and "/<code>" (the route's locale picks the copy). */
 export function HomePage({ schema }: { schema: Record<string, unknown> }) {
   const released = latestReleaseDate();
   return (

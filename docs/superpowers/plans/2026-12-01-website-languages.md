@@ -117,6 +117,27 @@ FAQ + Dock Lock (like Chinese) or home only; the owner typed "all the pages". Th
 - The root `<html lang>` stays `en` (a wrapper `lang` per locale, as zh does); whether Chrome offers to
   translate these pages is unverified.
 
+## Status (updated as it goes)
+
+- Baseline first-load JS (route-bundle-stats, before any structural change): `/` 669,484 B; `/faq` 644,595;
+  `/dock-lock` 654,996; `/privacy` 632,621; `/terms` 627,958; `/release-notes` 624,362; `/_not-found` 557,162.
+- A: plumbing built and verified on the dev server (`(site)` + `[lang]` groups, `lib/locales/`, nav,
+  schema factories, sitemap, picker, typography, `check:locales`, `check:routes`). English Privacy and Terms
+  rendered text diffed identical before and after the move to data.
+- B: fr is the pilot (passes `check:locales`); ru, es, ko, ja, de and the zh legal pages were fanned out.
+- B done: all seven languages pass `check:locales`; `npm run build` ok (47 static pages); first-load JS of every
+  English route shrank ~11 KB (`/` 658,641 B) and no French copy is in any static chunk; `check:routes` ok for
+  40 pages in 8 languages; no sideways scroll and a contained nav pill at 320 / 768 / 1288 px on all 40.
+- Diff gate (`--dev`) returned Trim first: translated Privacy/Terms were not linked from translated pages,
+  the picker's aria-label hid the current language; both fixed, plus the stricter checks it asked for.
+- **Deferred (not built): the `language_switch` event with a `to_language` custom dimension (plan D).** It needs
+  the GA4 custom dimension registered on property 522915118 first and the owner's OK, so the 2027-03-01 review
+  has NO picker-usage data: judge each language by its pages' sessions and `download_click`s only.
+- Not run: the app's `MacOSFloorGuardTests` through Xcode (its patterns were checked against the four website
+  files directly: each names only macOS 15); a `<head>`/`<main>` diff of the English routes (the English
+  Privacy and Terms text diff was done); Safari/WebKit for the picker's `<summary>` marker.
+- Open: owner review on the dev server, then push on "push".
+
 ## Done means (verify, not write)
 
 - `npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run check:locales` pass.

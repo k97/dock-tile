@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start -p 3010",
     "lint": "eslint",
-    "check:zh": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-zh.mjs"
+    "check:locales": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-locales.mjs",
+    "check:routes": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-routes.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

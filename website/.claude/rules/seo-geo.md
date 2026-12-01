@@ -35,7 +35,7 @@
 - The root `twitter` block is card-type-only **on purpose** — X falls back to each page's
   og:*; re-adding title/description there makes every subpage inherit the homepage's.
 - Client pages can't export metadata: split into a server `page.tsx` + `*-content.tsx`
-  client component (pattern: `app/faq/`).
+  client component (pattern: `app/(site)/faq/`).
 - Social card = `app/opengraph-image.jpg` (1200×630) + `.alt.txt`: the live hero (headline, the
   definition line, the Media tile's open panel over the Dock; owner, 2026-11-23 — the old card said
   "DockTile" and "Pin · Group · Launch"). Regenerate from a PRODUCTION build (`next start`; dev
@@ -50,14 +50,17 @@
 - WebSite (root layout) · SoftwareApplication (homepage) · FAQPage (`/faq`, all Q&As; `/dock-lock`,
   its own visible Q&As only, `dockLockFaqSchema`). No second SoftwareApplication anywhere: the
   Dock Lock page carries only its FAQPage.
-  The Chinese test pages (content-i18n.md) carry their own: a Chinese SoftwareApplication
-  (`…/zh-Hans#app`, `inLanguage`, `sameAs` the English `…/#app`) on `/zh-Hans`, a Chinese FAQPage on
-  `/zh-Hans/faq` and on `/zh-Hans/dock-lock` (its own). `/`, `/faq`, `/dock-lock` and their
-  `/zh-Hans` twins each set `alternates.languages`
-  (en, zh-Hans, x-default → English) through `languageAlternates()` in `lib/nav.ts`; keep them
-  reciprocal, and add a new Chinese route to the sitemap and to `ZH_PAGES` (the footer's language
-  link maps a page to its twin through it).
-  Every field wires to siteConfig / en-AU i18n (the `/zh-Hans` nodes to the zh content) — never hardcode; `softwareVersion` and
+  Each routed language (content-i18n.md) carries its own: a SoftwareApplication in its language
+  (`…/<code>#app`, `inLanguage`, `sameAs` the English `…/#app`) on `/<code>`, an FAQPage on `/<code>/faq`
+  and on `/<code>/dock-lock` (its own), all from `softwareApplicationSchemaFor` / `faqPageSchemaFor` /
+  `dockLockFaqSchemaFor` in `lib/schema.ts`, which take the content the route's layout loaded (schema.ts
+  imports no language). Every page that exists in all eight languages (`/`, `/faq`, `/dock-lock`,
+  `/privacy`, `/terms`) sets `alternates.languages` (en, each code, x-default → English) through
+  `languageAlternates()` in `lib/nav.ts`, and each `[lang]` page sets its OWN canonical through
+  `routedMetadata()` (`lib/page-meta.ts`; the root layout's `canonical: "/"` is inherited by a page that
+  forgets one). Keep them reciprocal; `npm run check:routes` verifies it. A new language goes in
+  `ROUTED_LOCALES`, `lib/locales/index.ts` and its file; the sitemap reads `ROUTED_LOCALES`.
+  Every field wires to siteConfig / en-AU i18n (a language's nodes to its own copy) — never hardcode; `softwareVersion` and
   `downloadUrl` track the CI-written config automatically.
 - **No `aggregateRating`** without verifiable on-page review data (rich-results penalty).
   FAQPage goes on the FAQ pages and the Dock Lock pages only (owner, 2026-11-23), each marking up
@@ -102,5 +105,5 @@
   Radix's default unmount made every answer invisible to them. Don't regress.
 - `app/robots.ts` (allow-all; `/appcast.xml` disallowed) + `app/sitemap.ts` — new routes
   must be added to the sitemap's route list.
-- The client-side locale swap means only en-AU content is crawlable on the English pages (`/zh-Hans*` render Chinese on the server) — deliberate
+- The client-side locale swap means only en-AU content is crawlable on the English pages (`/<code>*` render their own language on the server) — deliberate
   (see content-i18n.md), so schema/meta text uses AU spelling.

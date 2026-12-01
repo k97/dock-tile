@@ -1,17 +1,15 @@
 # Dock Tile website — 简体中文 (zh-Hans)
 
-The Chinese test of the homepage, the FAQ and the Dock Lock page (`/zh-Hans`, `/zh-Hans/faq`,
-`/zh-Hans/dock-lock`; plans: docs/superpowers/plans/2026-11-23-website-zh-hans-test.md and
-2026-11-23-website-dock-lock-page.md). Machine-first, like the app's
-zh-Hans: every row is `needs_review` until a native speaker checks it.
+Review sheet for `website/lib/locales/zh-Hans.ts`: the homepage, FAQ, Dock Lock page, Privacy and Terms
+(`/zh-Hans`, `/zh-Hans/faq`, `/zh-Hans/dock-lock`, `/zh-Hans/privacy`, `/zh-Hans/terms`; plans:
+docs/superpowers/plans/2026-11-23-website-zh-hans-test.md and 2026-12-01-website-languages.md).
+Machine-first, like the app's zh-Hans: every row is `needs_review` until a native speaker checks it.
 
-- **Source of truth is `website/lib/i18n.ts`** (the `zh-Hans` entry, `namesZh`, `zhPageMeta`).
-  This sheet records the English each Chinese string was translated from, so an English edit
-  can't leave stale Chinese unnoticed: `npm run check:zh` (in `website/`) fails when the
-  English, the Chinese or the key set here and in `lib/i18n.ts` disagree.
-- **Reviewing:** edit the 简体中文 column, set Status to `translated` (the app catalog's word for reviewed), then copy the same text into
-  `lib/i18n.ts` (the check fails until both match). After an English change, re-translate the
-  row and update its English here.
+- **The code is the source of truth; this sheet is derived.** `npm run check:locales -- --write` (in
+  `website/`) rewrites it from `lib/locales/zh-Hans.ts`, keeping each row's Status and Note, and
+  `npm run check:locales` fails when it is out of date or the Chinese drifts from the English.
+- **Reviewing:** change the Chinese in `lib/locales/zh-Hans.ts`, rewrite the sheet, then set the row's
+  Status to `translated` (the app catalog's word for reviewed).
 - Terms: docs/l10n/GLOSSARY.md (磁贴, 程序坞, 弹出面板, 访达, App切换器, 你); the mock macOS UI
   reuses the app's own strings (Localizable.xcstrings). Style follows the app: full-width
   punctuation, no space between Chinese and Latin words, "Dock Tile" never translated.
@@ -19,7 +17,7 @@ zh-Hans: every row is `needs_review` until a native speaker checks it.
   they are. **Apple TV is left in English** (not sure what a Chinese macOS 26 calls it; earlier
   versions said 视频). Screenshot = 截屏, Messages = 信息, System Settings = 系统设置 as on a
   Chinese Mac.
-- The `/privacy`, `/terms` and `/release-notes` pages stay English.
+- Privacy and Terms are translated, with a notice that the English version prevails; `/release-notes` stays English.
 
 | Key | English | 简体中文 | Status | Note |
 |---|---|---|---|---|
@@ -110,7 +108,7 @@ zh-Hans: every row is `needs_review` until a native speaker checks it.
 | `marketing.privacyPoints.2.body` | Anonymous usage stats and crash reports help fix bugs. They're on by default; turn them off in Settings → General. | 匿名使用统计和崩溃报告帮助我们修复错误。它们默认开启；你可以在“设置”→“通用”中关闭。 | needs_review |  |
 | `marketing.privacyPoints.3.lead` | Accessibility only for Dock Lock | 仅“程序坞锁定”需要无障碍访问权限 | needs_review |  |
 | `marketing.privacyPoints.3.body` | macOS asks for Accessibility only if you turn on Dock Lock, which needs it to keep the Dock on one screen. | 只有在你打开“程序坞锁定”时，macOS才会请求无障碍访问权限，它需要该权限才能让程序坞停留在一个屏幕上。 | needs_review |  |
-| `marketing.privacyPolicyLink` | Read the privacy policy | 阅读隐私政策（英文） | needs_review |  |
+| `marketing.privacyPolicyLink` | Read the privacy policy | 阅读隐私政策 | needs_review |  |
 | `marketing.downloadTitleA` | Tidy your | 今天就整理 | needs_review | Split around the heading's tilted tile: A ▦ B |
 | `marketing.downloadTitleB` | Dock today. | 你的程序坞。 | needs_review |  |
 | `marketing.footerFeatures` | Features | 功能 | needs_review |  |
@@ -126,7 +124,7 @@ zh-Hans: every row is `needs_review` until a native speaker checks it.
 | `marketing.footerMadeWithB` | for macOS | 为macOS打造 | needs_review |  |
 | `marketing.footerLove` | love | 爱 | needs_review |  |
 | `marketing.opensInNewTab` | (opens in a new tab) | （在新标签页中打开） | needs_review |  |
-| `marketing.languageLink` | 简体中文 | English | needs_review | The footer link to the other language, named in its own language |
+| `marketing.footerLanguage` | Language | 语言 | needs_review | The footer language picker's name (read aloud); the languages in it are named in their own script |
 | `marketing.faqCtaTitle` | Still stuck? | 还有问题？ | needs_review |  |
 | `marketing.faqCtaSubtitle` | Send a note and you'll usually hear back within a day. | 给我们发封邮件，通常一天内就会收到回复。 | needs_review |  |
 | `marketing.contactSupport` | Contact support | 联系支持 | needs_review |  |
@@ -215,6 +213,69 @@ zh-Hans: every row is `needs_review` until a native speaker checks it.
 | `marketing.dockLockPageClosingA` | Pin your | 今天就固定 | needs_review | Split around the heading's tilted tile: A 🔒 B |
 | `marketing.dockLockPageClosingB` | Dock today. | 你的程序坞。 | needs_review |  |
 | `marketing.dockLockPageClosingNote` | Free, open source, no account. Turn it off any time and the Dock goes back to how macOS does it. | 免费、开源，无需账户。随时可以关闭，关闭后程序坞会恢复macOS原本的行为。 | needs_review | Under the closing Download |
+| `marketing.appLanguageNote` |  |  | needs_review |  |
+| `legal.ctaTitle` | Questions? | 有问题？ | needs_review |  |
+| `legal.ctaSubtitle` | Send a note and you'll usually hear back within a day. | 给我们发一条消息，通常一天之内就会收到回复。 | needs_review |  |
+| `legal.privacy.eyebrow` | Privacy | 隐私 | needs_review |  |
+| `legal.privacy.title` | Privacy Policy | 隐私政策 | needs_review |  |
+| `legal.privacy.subtitle` | The short version: your data stays yours. | 简而言之：你的数据始终归你所有。 | needs_review |  |
+| `legal.privacy.lastUpdated` | Last updated: November 2026 | 最后更新：2026年11月 | needs_review |  |
+| `legal.privacy.notice` |  | 本页为方便阅读而提供的译文。如与英文版有出入，以[英文版](en:/privacy)为准。 | needs_review |  |
+| `legal.privacy.blocks.0.p` | {app} is designed with your privacy in mind. This page covers the Mac app and this website. Here's what you need to know: | {app}在设计时就考虑了你的隐私。本页涵盖这款Mac App和本网站。你需要了解的内容如下： | needs_review |  |
+| `legal.privacy.blocks.1.h` | What stays on your Mac | 保留在你Mac上的内容 | needs_review |  |
+| `legal.privacy.blocks.2.p` | Your tiles, settings and app lists live on your Mac, in these places: | 你的磁贴、设置和App列表都保存在你的Mac上，位置如下： | needs_review |  |
+| `legal.privacy.blocks.3.ul.0` | **Configuration file**: `~/Library/Preferences/com.docktile.configs.json` - stores your tile settings, app lists, and customisations | **配置文件**：`~/Library/Preferences/com.docktile.configs.json`——存储你的磁贴设置、App列表和自定义内容 | needs_review |  |
+| `legal.privacy.blocks.3.ul.1` | **Smart Add history**: `~/Library/Preferences/com.docktile.smartadd.json` - which apps you open and when (app identifiers and times, the last 60 days), so the + button can suggest tiles from the apps you use. Suggestions also read the use counts Spotlight already keeps for your apps. This history is kept while {app} runs, even with suggestions switched off in Settings → General. | **智能添加历史记录**：`~/Library/Preferences/com.docktile.smartadd.json`——记录你打开过哪些App以及打开的时间（App标识符和时间，保留最近60天），以便+按钮根据你使用的App推荐磁贴。推荐还会读取聚焦已为你的App保存的使用次数。{app}运行期间会一直保留此历史记录，即使你在“设置”→“通用”中关闭了推荐。 | needs_review |  |
+| `legal.privacy.blocks.3.ul.2` | **Tile apps and a diagnostics log**: `~/Library/Application Support/DockTile/` - the tile apps that appear in your Dock, and a log of recent activity (it names your tiles and their apps; trimmed to the last hour each time the app starts), used to troubleshoot problems. | **磁贴App和诊断日志**：`~/Library/Application Support/DockTile/`——出现在你程序坞中的磁贴App，以及最近活动的日志（其中会出现你的磁贴及其App的名称；每次启动App时只保留最近一小时的内容），用于排查问题。 | needs_review |  |
+| `legal.privacy.blocks.4.p` | None of this is sent anywhere. Smart Add history stays on your Mac even when the analytics below are on. The diagnostics log leaves your Mac only if you copy it yourself (File → Copy Diagnostics) and send it to us. | 以上内容都不会发送到任何地方。即使开启了下方的统计功能，智能添加历史记录也会留在你的Mac上。只有当你自己拷贝诊断日志（“文件”→“拷贝诊断信息”）并发送给我们时，它才会离开你的Mac。 | needs_review |  |
+| `legal.privacy.blocks.5.h` | Permissions | 权限 | needs_review |  |
+| `legal.privacy.blocks.6.p` | {app} uses the following system access: | {app}会使用以下系统权限： | needs_review |  |
+| `legal.privacy.blocks.7.ul.0` | **Dock preferences** - to add, remove and reorder tiles. Applying a change restarts the Dock; the app asks you the first time. | **程序坞偏好设置**——用于添加、移除磁贴和调整磁贴顺序。应用更改会重新启动程序坞；第一次时App会先询问你。 | needs_review |  |
+| `legal.privacy.blocks.7.ul.1` | **Application Support folder** - to store the tile apps. | **Application Support文件夹**——用于存放磁贴App。 | needs_review |  |
+| `legal.privacy.blocks.7.ul.2` | **Login items** - to start your tiles when you log in so they respond instantly. On by default; switch it off in Settings → General. | **登录项**——在你登录时启动你的磁贴，让它们能立即响应。默认开启；可在“设置”→“通用”中关闭。 | needs_review |  |
+| `legal.privacy.blocks.7.ul.3` | **Accessibility (optional)** - asked for only when you turn on Dock Lock. It lets {app} keep the pointer away from the Dock's edge on your other displays, so the Dock stays on the one you chose. Pointer movement is not recorded. | **无障碍（可选）**——只有在你打开“程序坞锁定”时才会请求。它让{app}能在你的其他显示器上让指针远离程序坞所在的边缘，这样程序坞就会停留在你选择的那一台上。不会记录指针的移动。 | needs_review |  |
+| `legal.privacy.blocks.8.h` | Analytics and crash reports | 统计与崩溃报告 | needs_review |  |
+| `legal.privacy.blocks.9.p` | {app} includes optional, anonymous usage analytics and crash reporting. As a small studio, this is what helps us improve the software: it shows us which features matter and catches crashes we'd otherwise never hear about. | {app}包含可选的匿名使用统计和崩溃报告。作为一家小型工作室，这能帮助我们改进软件：它让我们了解哪些功能重要，也让我们发现原本永远不会知道的崩溃。 | needs_review |  |
+| `legal.privacy.blocks.10.p` | To be upfront about what that means: | 为了坦率起见，这意味着： | needs_review |  |
+| `legal.privacy.blocks.11.ul.0` | Usage analytics record which features are used (for example, a tile being added, how many apps it has, or which layout it uses) along with a random install identifier, your Mac model, macOS version, app version and approximate region. | 使用统计会记录用到了哪些功能（例如添加了一个磁贴、它有多少个App，或它使用哪种布局），以及一个随机的安装标识符、你的Mac型号、macOS版本、App版本和大致所在地区。 | needs_review |  |
+| `legal.privacy.blocks.11.ul.1` | Crash reports contain technical details of the error. Occasionally an error includes a file path on your Mac, which can contain your account name. | 崩溃报告包含错误的技术细节。偶尔，错误中会带有你Mac上的文件路径，其中可能包含你的账户名称。 | needs_review |  |
+| `legal.privacy.blocks.11.ul.2` | They never include your tile names, your app lists, or the contents of your files. | 它们绝不包含你的磁贴名称、你的App列表或你的文件内容。 | needs_review |  |
+| `legal.privacy.blocks.11.ul.3` | This data is **never shared with, or sold to, advertisers or third parties**, and is used only to improve the software and keep it stable. | 这些数据**绝不会与广告商或第三方共享，也绝不会出售给他们**，仅用于改进软件并保持其稳定。 | needs_review |  |
+| `legal.privacy.blocks.11.ul.4` | You can switch it off at any time with the **"Share anonymous usage data"** toggle in Settings → General. | 你可以随时通过“设置”→“通用”中的**“共享匿名使用数据”**开关将其关闭。 | needs_review |  |
+| `legal.privacy.blocks.12.h` | Updates | 更新 | needs_review |  |
+| `legal.privacy.blocks.13.p` | Once a day, {app} checks this website for a new version and installs it automatically in the background. The check is a standard web request (your IP address and the app's version); no other information about your Mac is sent. Downloads come from GitHub, which may keep standard server logs as described in [GitHub's Privacy Policy](https://docs.github.com/en/site-policy/privacy-policies). | {app}每天会检查一次本网站是否有新版本，并在后台自动安装。这项检查是一次标准的网络请求（你的IP地址和App的版本）；不会发送关于你Mac的其他任何信息。下载来自GitHub，它可能会按照[GitHub的隐私政策](https://docs.github.com/en/site-policy/privacy-policies)所述保留标准的服务器日志。 | needs_review |  |
+| `legal.privacy.blocks.14.h` | This website | 本网站 | needs_review |  |
+| `legal.privacy.blocks.15.p` | This website uses Google Analytics to count visits and downloads: the pages you view, the site that sent you, your browser and device type, and your approximate location. It sets analytics cookies to do this. You can block them with your browser's settings or Google's [opt-out add-on](https://tools.google.com/dlpage/gaoptout). The site is hosted on Vercel, which keeps standard server logs. | 本网站使用Google Analytics统计访问量和下载量：你浏览的页面、把你带到这里的网站、你的浏览器和设备类型，以及你的大致位置。为此它会设置统计用的Cookie。你可以通过浏览器设置或Google的[停用插件](https://tools.google.com/dlpage/gaoptout)阻止它们。本网站托管在Vercel上，它会保留标准的服务器日志。 | needs_review |  |
+| `legal.privacy.blocks.16.h` | Feedback and support | 反馈与支持 | needs_review |  |
+| `legal.privacy.blocks.17.p` | If you email us, we use your message and address only to reply. Feature requests and bug reports filed on GitHub are public, so please email diagnostics to us rather than pasting them into an issue. | 如果你给我们发送电子邮件，我们只会用你的邮件内容和地址来回复你。在GitHub上提交的功能请求和错误报告是公开的，因此请把诊断信息通过电子邮件发给我们，而不要粘贴到议题（issue）中。 | needs_review |  |
+| `legal.privacy.blocks.18.h` | Third-party services | 第三方服务 | needs_review |  |
+| `legal.privacy.blocks.19.ul.0` | **Google Firebase** (Analytics and Crashlytics) - the app's optional analytics and crash reports. | **Google Firebase**（Analytics和Crashlytics）——App中可选的统计和崩溃报告。 | needs_review |  |
+| `legal.privacy.blocks.19.ul.1` | **Google Analytics** - this website's visit counts. | **Google Analytics**——本网站的访问量统计。 | needs_review |  |
+| `legal.privacy.blocks.19.ul.2` | **GitHub** - app downloads, the source code, and public issues. | **GitHub**——App下载、源代码和公开的议题。 | needs_review |  |
+| `legal.privacy.blocks.19.ul.3` | **Vercel** - hosts this website and the update check. | **Vercel**——托管本网站和更新检查。 | needs_review |  |
+| `legal.privacy.blocks.20.p` | There are no advertising SDKs, and we never sell data. | 没有任何广告SDK，我们也绝不出售数据。 | needs_review |  |
+| `legal.privacy.blocks.21.h` | Contact | 联系我们 | needs_review |  |
+| `legal.privacy.blocks.22.p` | If you have questions about this privacy policy, please [get in touch]({mail}). | 如果你对本隐私政策有疑问，请[联系我们]({mail})。 | needs_review |  |
+| `legal.terms.eyebrow` | Terms | 条款 | needs_review |  |
+| `legal.terms.title` | Terms of Use | 使用条款 | needs_review |  |
+| `legal.terms.subtitle` |  |  | needs_review |  |
+| `legal.terms.lastUpdated` | Last updated: November 2026 | 最后更新：2026年11月 | needs_review |  |
+| `legal.terms.notice` |  | 本页为方便阅读而提供的译文。如与英文版有出入，以[英文版](en:/terms)为准。 | needs_review |  |
+| `legal.terms.blocks.0.p` | By downloading and using {app}, you agree to the following terms: | 下载并使用{app}，即表示你同意以下条款： | needs_review |  |
+| `legal.terms.blocks.1.h` | Licence | 许可 | needs_review |  |
+| `legal.terms.blocks.2.p` | {app} is open source under the [MIT License]({license}). You may use, copy, modify and distribute it under its terms, which include keeping its copyright and permission notice. | {app}是开源软件，采用[MIT许可证]({license})。你可以按照其条款使用、复制、修改和分发它，这些条款包括保留其版权和许可声明。 | needs_review |  |
+| `legal.terms.blocks.3.h` | Disclaimer of Warranties | 免责声明 | needs_review |  |
+| `legal.terms.blocks.4.p` | {app} is provided "as is" without warranty of any kind, express or implied. {author} does not warrant that the software will be error-free or uninterrupted. | {app}按“现状”提供，不附带任何形式的明示或暗示的保证。{author}不保证软件没有错误或不会中断。 | needs_review |  |
+| `legal.terms.blocks.5.h` | Limitation of Liability | 责任限制 | needs_review |  |
+| `legal.terms.blocks.6.p` | In no event shall {author} be liable for any damages arising out of the use or inability to use {app}, including but not limited to direct, indirect, incidental, or consequential damages. | 对于因使用或无法使用{app}而产生的任何损害，包括但不限于直接、间接、附带或后果性损害，{author}在任何情况下均不承担责任。 | needs_review |  |
+| `legal.terms.blocks.7.h` | What the app does on your Mac | App在你Mac上做什么 | needs_review |  |
+| `legal.terms.blocks.8.p` | To work, {app} creates small helper apps for your tiles, changes your Dock and restarts it to apply those changes, starts your tiles at login (unless you switch that off), and, only if you turn on Dock Lock, uses Accessibility access. The [Privacy Policy](/privacy) explains each of these. By using the app, you consent to them. | 为了正常工作，{app}会为你的磁贴创建小型辅助App，更改你的程序坞并重新启动它以应用这些更改，在登录时启动你的磁贴（除非你将其关闭），并且只有在你打开“程序坞锁定”时才会使用无障碍访问权限。[隐私政策](/privacy)对每一项都有说明。使用本App，即表示你同意这些操作。 | needs_review |  |
+| `legal.terms.blocks.9.h` | Updates | 更新 | needs_review |  |
+| `legal.terms.blocks.10.p` | {app} checks for new versions once a day and installs them automatically in the background. | {app}每天检查一次新版本，并在后台自动安装。 | needs_review |  |
+| `legal.terms.blocks.11.h` | Changes | 变更 | needs_review |  |
+| `legal.terms.blocks.12.p` | These terms may be updated from time to time. Continued use of {app} after changes constitutes acceptance of the new terms. | 这些条款可能会不时更新。在条款变更后继续使用{app}，即视为接受新的条款。 | needs_review |  |
+| `legal.terms.blocks.13.h` | Contact | 联系我们 | needs_review |  |
+| `legal.terms.blocks.14.p` | If you have questions about these terms, please [get in touch]({mail}). | 如果你对这些条款有疑问，请[联系我们]({mail})。 | needs_review |  |
 | `downloadButton` | Download for macOS | 下载macOS版 | needs_review |  |
 | `privacy` | Privacy | 隐私 | needs_review |  |
 | `terms` | Terms | 条款 | needs_review |  |
@@ -225,7 +286,7 @@ zh-Hans: every row is `needs_review` until a native speaker checks it.
 | `faq.is-dock-tile-free.question` | Is Dock Tile free? | Dock Tile免费吗？ | needs_review |  |
 | `faq.is-dock-tile-free.answer` | Yes. It's free and open source under the MIT licence, with no account, ads or in-app purchases. | 是的。它免费且开源，采用MIT许可证，没有账户、广告或App内购买项目。 | needs_review |  |
 | `faq.what-does-dock-tile-change-on-my-mac.question` | What does Dock Tile change on my Mac? | Dock Tile会对我的Mac做哪些更改？ | needs_review |  |
-| `faq.what-does-dock-tile-change-on-my-mac.answer` | It builds a small app for each tile, edits your Dock and restarts it to apply changes (it asks the first time), and starts your tiles at login unless you switch that off. Dock Lock asks for Accessibility access, only if you turn it on. The Privacy Policy covers each of these. | 它会为每个磁贴构建一个小App，修改你的程序坞并重新启动程序坞以应用更改（第一次会先询问你），还会在登录时启动你的磁贴，除非你关闭此功能。只有在你打开“程序坞锁定”时，它才会请求无障碍访问权限。隐私政策（英文）对每一项都有说明。 | needs_review | Says the Privacy Policy is in English |
+| `faq.what-does-dock-tile-change-on-my-mac.answer` | It builds a small app for each tile, edits your Dock and restarts it to apply changes (it asks the first time), and starts your tiles at login unless you switch that off. Dock Lock asks for Accessibility access, only if you turn it on. The Privacy Policy covers each of these. | 它会为每个磁贴构建一个小App，修改你的程序坞并重新启动程序坞以应用更改（第一次会先询问你），还会在登录时启动你的磁贴，除非你关闭此功能。只有在你打开“程序坞锁定”时，它才会请求无障碍访问权限。隐私政策对每一项都有说明。 | needs_review | Says the Privacy Policy is in English |
 | `faq.how-do-i-group-apps-into-folders-in-the-mac-dock.question` | How do I group apps into folders in the Mac Dock? | 如何在Mac的程序坞中将App分组放进文件夹？ | needs_review |  |
 | `faq.how-do-i-group-apps-into-folders-in-the-mac-dock.answer` | macOS can't put apps in a folder in the Dock the way an iPhone can. Dock Tile adds that: click + and pick a suggested tile or Create New Tile, add the apps (and folders) that belong together, choose an icon, then click Add. The tile sits in your Dock like any app, and clicking it pops its apps up in a grid or a list. Make as many tiles as you need. | macOS不能像iPhone那样把App放进程序坞中的文件夹。Dock Tile补上了这一点：点按+，选择一个推荐的磁贴或“新建磁贴”，添加属于同一组的App（以及文件夹），选择一个图标，然后点按“添加”。磁贴会像任何App一样待在程序坞中，点按它，它的App就会以网格或列表的形式弹出。需要多少磁贴就创建多少。 | needs_review |  |
 | `faq.how-is-a-tile-different-from-a-folder-in-the-dock.question` | How is a tile different from a folder in the Dock? | 磁贴和程序坞中的文件夹有什么不同？ | needs_review |  |
@@ -256,6 +317,16 @@ zh-Hans: every row is `needs_review` until a native speaker checks it.
 | `faq.whats-the-difference-between-grid-and-list-layout.answer` | Grid layout shows apps as icons in a grid (like iOS folders). List layout shows apps in a vertical menu with names, similar to the Dock's folder view. | 网格布局以网格形式显示App图标（类似iOS文件夹）。列表布局以竖向菜单显示App及其名称，类似程序坞的文件夹视图。 | needs_review |  |
 | `faq.how-do-i-back-up-my-tiles.question` | How do I back up my tiles? | 如何备份我的磁贴？ | needs_review |  |
 | `faq.how-do-i-back-up-my-tiles.answer` | Your tile configurations are stored in ~/Library/Preferences/com.docktile.configs.json. Back up this file to preserve your tiles. | 你的磁贴配置存储在~/Library/Preferences/com.docktile.configs.json中。备份此文件即可保留你的磁贴。 | needs_review |  |
+| `meta.homeTitle` | (page title or description) | Dock Tile - 为Mac程序坞带来iOS风格的App文件夹 | needs_review | English: siteConfig.appName + tagline (lib/config.ts); not drift-checked |
+| `meta.homeDescription` | (page title or description) | 将一组App放进一个程序坞图标。点一下，它们就会弹出来，就像iPhone上的文件夹。免费且开源，适用于macOS 15及更高版本，需搭载Apple芯片。 | needs_review | English: siteConfig.description; also the JSON-LD description on /zh-Hans; not drift-checked. macOS 15 checked by hand |
+| `meta.faqTitle` | (page title or description) | 常见问题 - Dock Tile | needs_review | English: app/(site)/faq/page.tsx; not drift-checked |
+| `meta.faqDescription` | (page title or description) | Dock Tile常见问题解答：macOS版本要求、创建和自定义磁贴、Ghost mode、备份，以及网格与列表布局。 | needs_review | English: app/(site)/faq/page.tsx; not drift-checked |
+| `meta.dockLockTitle` | (page title or description) | 让Mac程序坞不再跳到另一台显示器上 | needs_review | English: app/(site)/dock-lock/page.tsx; not drift-checked |
+| `meta.dockLockDescription` | (page title or description) | 在连接了多台显示器的Mac上，程序坞会跳到你用指针推向的那个屏幕。“程序坞锁定”随免费的Dock Tile附带，会让程序坞停留在你选择的显示器上。 | needs_review | English: app/(site)/dock-lock/page.tsx; not drift-checked |
+| `meta.privacyTitle` | (page title or description) | 隐私政策 - Dock Tile | needs_review |  |
+| `meta.privacyDescription` | (page title or description) | Dock Tile如何处理你的数据：可选的匿名统计（可在App内关闭）、在本机上运行的“智能添加”建议，以及存储在你的Mac上的内容。 | needs_review |  |
+| `meta.termsTitle` | (page title or description) | 使用条款 - Dock Tile | needs_review |  |
+| `meta.termsDescription` | (page title or description) | Dock Tile macOS App的使用条款，涵盖许可、直接下载分发和自动更新。 | needs_review |  |
 | `names.AI Apps` | AI Apps | AI助手 | needs_review | A demo tile's name, freely translated |
 | `names.Dev Apps` | Dev Apps | 开发工具 | needs_review | A demo tile's name, freely translated |
 | `names.Comms` | Comms | 沟通 | needs_review | A demo tile's name, freely translated |
@@ -270,9 +341,3 @@ zh-Hans: every row is `needs_review` until a native speaker checks it.
 | `names.Podcasts` | Podcasts | 播客 | needs_review |  |
 | `names.Screenshot` | Screenshot | 截屏 | needs_review |  |
 | `names.FaceTime` | FaceTime | FaceTime通话 | needs_review | What a Chinese Mac shows for FaceTime; verify |
-| `meta.homeTitle` | Dock Tile - iOS-style app folders for your Mac's Dock | Dock Tile - 为Mac程序坞带来iOS风格的App文件夹 | needs_review | English: siteConfig.appName + tagline (lib/config.ts); not drift-checked |
-| `meta.homeDescription` | Put a group of apps behind one Dock icon. Click it and they pop up, like a folder on your iPhone. Free and open source, for macOS 15+ on Apple silicon. | 将一组App放进一个程序坞图标。点一下，它们就会弹出来，就像iPhone上的文件夹。免费且开源，适用于macOS 15及更高版本，需搭载Apple芯片。 | needs_review | English: siteConfig.description; also the JSON-LD description on /zh-Hans; not drift-checked. macOS 15 checked by hand |
-| `meta.faqTitle` | Frequently Asked Questions - Dock Tile | 常见问题 - Dock Tile | needs_review | English: app/faq/page.tsx; not drift-checked |
-| `meta.faqDescription` | Answers to common Dock Tile questions — macOS version requirements, creating and customising tiles, Ghost Mode, backups, and Grid vs List layouts. | Dock Tile常见问题解答：macOS版本要求、创建和自定义磁贴、Ghost mode、备份，以及网格与列表布局。 | needs_review | English: app/faq/page.tsx; not drift-checked |
-| `meta.dockLockTitle` | Stop the Mac Dock jumping to your other monitor | 让Mac程序坞不再跳到另一台显示器上 | needs_review | English: app/dock-lock/page.tsx; not drift-checked |
-| `meta.dockLockDescription` | With more than one display, the Mac Dock jumps to the screen you push the pointer against. Dock Lock, free with Dock Tile, keeps it on the display you choose. | 在连接了多台显示器的Mac上，程序坞会跳到你用指针推向的那个屏幕。“程序坞锁定”随免费的Dock Tile附带，会让程序坞停留在你选择的显示器上。 | needs_review | English: app/dock-lock/page.tsx; not drift-checked |

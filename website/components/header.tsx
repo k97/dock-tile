@@ -15,7 +15,7 @@ export function Header() {
   const pathname = usePathname();
   const { locale, content } = useLocale();
   const m = content.marketing;
-  // The logo's and Features' home: "/" or, on the Chinese pages, "/zh-Hans".
+  // The logo's and Features' home: "/" or, on a translated page, "/<code>".
   const home = localePath(locale, "/");
   const navRef = React.useRef<HTMLElement>(null);
   // Arms the pill's 300ms tone cross-fade only after hydration (CSS

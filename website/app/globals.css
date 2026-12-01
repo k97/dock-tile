@@ -1068,12 +1068,62 @@
   }
 }
 
-/* The Chinese pages (/zh-Hans): CJK glyphs fall back to the system font, and the
-   Latin headings' negative tracking crowds them, so headings track at 0 there.
+/* The routed languages (/<code>, the wrapper carries `lang`). CJK and Hangul glyphs fall back to the
+   system font, and the Latin headings' negative tracking crowds them, so headings track at 0 in
+   Chinese, Japanese and Korean; Cyrillic letters are wider, so Russian takes a gentler tracking.
    Unlayered, so it wins over the utilities. */
 .heading-display:lang(zh-Hans),
 .text-section:lang(zh-Hans),
 .text-title:lang(zh-Hans),
-.text-title-sm:lang(zh-Hans) {
+.text-title-sm:lang(zh-Hans),
+.heading-display:lang(ja),
+.text-section:lang(ja),
+.text-title:lang(ja),
+.text-title-sm:lang(ja),
+.heading-display:lang(ko),
+.text-section:lang(ko),
+.text-title:lang(ko),
+.text-title-sm:lang(ko) {
   letter-spacing: 0;
+}
+.heading-display:lang(ru),
+.text-section:lang(ru),
+.text-title:lang(ru),
+.text-title-sm:lang(ru) {
+  letter-spacing: -0.02em;
+}
+/* Translated pages on a phone. The tilted-tile headings keep a tile with its neighbouring words in a
+   `whitespace-nowrap` span, written for short English phrases; a French, Russian, Japanese or German
+   phrase is wider than a 320 px phone, so there the span becomes an inline-block that still travels as
+   one unit when it fits and wraps inside itself when it does not. The wrapper also clips sideways, so a
+   hidden Dock tooltip hanging past the viewport's edge (the translated "Systemeinstellungen") cannot
+   make the page scroll sideways. `clip` (not `hidden`) leaves sticky elements alone. */
+@media (max-width: 640px) {
+  div[lang] :is(h1, h2) .whitespace-nowrap {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+div[lang] {
+  overflow-x: clip;
+}
+/* Korean breaks between words, not syllables; Japanese breaks at phrase boundaries; German
+   hyphenates long compounds instead of overflowing a narrow column. */
+:lang(ko) {
+  word-break: keep-all;
+}
+:lang(ja) {
+  word-break: auto-phrase;
+}
+:lang(de) {
+  hyphens: auto;
+}
+/* Russian text takes Inter's Cyrillic (Allo, which is built on Inter, has only Latin), loaded by the
+   [lang] layout; the other languages keep the Latin stack. */
+div[lang="ru"] {
+  --font-sans: var(--font-allo), var(--font-inter-cyrillic), var(--font-inter), system-ui, sans-serif;
+  /* the body already resolved its own font-family, so the wrapper sets it again; the mocks keep their
+     own (--font-ui) because their class sets font-family on the element itself */
+  font-family: var(--font-sans);
 }

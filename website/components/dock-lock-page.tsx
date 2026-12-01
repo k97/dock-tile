@@ -127,7 +127,7 @@ function DockLockPaneMock() {
 }
 
 /**
- * /dock-lock and /zh-Hans/dock-lock (the route's locale picks the copy): the page that answers
+ * /dock-lock and /<code>/dock-lock (the route's locale picks the copy): the page that answers
  * "the Dock keeps moving to my other monitor" and offers Dock Lock. Laid out as a guide, not as
  * homepage sections (owner, 2026-11-24): the teal header (Download), then a sticky "On this page"
  * list beside four sections (Why the Dock moves with the clickable displays,

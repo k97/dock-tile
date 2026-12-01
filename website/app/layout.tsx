@@ -3,8 +3,6 @@ import Script from "next/script";
 import { Inter, Special_Gothic_Expanded_One } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
-import { LocaleProvider } from "@/components/locale-provider";
-import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { DevAgentation } from "@/components/dev-agentation";
 import { siteConfig } from "@/lib/config";
@@ -121,10 +119,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <LocaleProvider>
-            <Header />
-            {children}
-          </LocaleProvider>
+          {/* The locale provider and header live in the (site) and [lang] layouts, so each loads only its own copy. */}
+          {children}
         </ThemeProvider>
         <DevAgentation />
       </body>

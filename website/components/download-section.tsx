@@ -31,6 +31,7 @@ export function DownloadSection({ released }: { released?: string }) {
           {/* adaptive: dark on the light page, light under the dark theme */}
           <DownloadActionButton tone="adaptive" location="download_section" size="lg" label={m.ctaButton} />
           <DownloadMeta variant="page" released={released} />
+          {m.appLanguageNote && <p className="max-w-110 text-sm text-muted-foreground">{m.appLanguageNote}</p>}
         </div>
       </Reveal>
     </section>

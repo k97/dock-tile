@@ -1,33 +1,33 @@
-import { Children, isValidElement, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ContactCta } from "@/components/contact-cta";
 import { Footer } from "@/components/footer";
-import { GuideLayout, slugify } from "@/components/guide-layout";
+import { GuideLayout } from "@/components/guide-layout";
 
 /**
  * Shared treatment for legal pages (Privacy, Terms), mirroring the FAQ page:
  * a centered dark hero band (eyebrow + big headline + optional subtitle), the prose in
- * GuideLayout (its "On this page" list is built from the LegalHeadings among `children`),
- * then the shared contact CTA and footer.
+ * GuideLayout (its "On this page" list is `items`, built from the document's headings by
+ * LegalDocument), then the shared contact CTA and footer.
  */
 export function LegalShell({
   eyebrow = "Legal",
   title,
   subtitle,
   lastUpdated,
+  items,
+  ctaTitle,
+  ctaSubtitle,
   children,
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   lastUpdated: string;
+  items: { id: string; title: string }[];
+  ctaTitle: string;
+  ctaSubtitle: string;
   children: ReactNode;
 }) {
-  // Every LegalHeading passed straight in becomes a contents entry, so the list can't drift from the page
-  const items = Children.toArray(children).flatMap((c) =>
-    isValidElement<{ children?: ReactNode }>(c) && c.type === LegalHeading && typeof c.props.children === "string"
-      ? [{ id: slugify(c.props.children), title: c.props.children }]
-      : [],
-  );
   return (
     <main className="bg-background">
       {/* Dark hero band — same treatment as the FAQ page header */}
@@ -70,20 +70,17 @@ export function LegalShell({
         <div className="flex max-w-[65ch] flex-col gap-6 text-left">{children}</div>
       </GuideLayout>
 
-      <ContactCta
-        title="Questions?"
-        subtitle="Send a note and you'll usually hear back within a day."
-      />
+      <ContactCta title={ctaTitle} subtitle={ctaSubtitle} />
 
       <Footer />
     </main>
   );
 }
 
-/** Section heading inside the legal prose; a plain-text one gets an anchor id (and a contents entry). */
-export function LegalHeading({ children }: { children: ReactNode }) {
+/** Section heading inside the legal prose. `id` is its anchor and its "On this page" entry. */
+export function LegalHeading({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={typeof children === "string" ? slugify(children) : undefined} className="mt-4 scroll-mt-28 text-xl font-bold tracking-tight text-foreground">
+    <h2 id={id} className="mt-4 scroll-mt-28 text-xl font-bold tracking-tight text-foreground">
       {children}
     </h2>
   );

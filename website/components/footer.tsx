@@ -6,10 +6,11 @@ import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/locale-provider";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { OwnerMark } from "@/components/owner-mark";
+import { LanguagePicker } from "@/components/language-picker";
 import { siteConfig } from "@/lib/config";
 import { trackContactClick, trackDownloadClick, trackExternalLinkClick } from "@/lib/analytics";
 import { withReferral } from "@/lib/referral";
-import { isActiveRoute, localeForPath, localePath, otherLanguagePath } from "@/lib/nav";
+import { isActiveRoute, localePath } from "@/lib/nav";
 import { bugReportUrl, featureRequestUrl } from "@/lib/feedback";
 
 const STUDIO_URL = withReferral(siteConfig.authorUrl);
@@ -33,9 +34,6 @@ export function Footer() {
   const { locale, content } = useLocale();
   const m = content.marketing;
   const pathname = usePathname();
-  // The other language's version of this page (its FAQ for an FAQ, …), else its home.
-  const zh = localeForPath(pathname) === "zh-Hans";
-  const languageHref = otherLanguagePath(pathname);
   const currentYear = new Date().getFullYear();
 
   const columns: { title: string; links: FooterLink[] }[] = [
@@ -63,8 +61,8 @@ export function Footer() {
       links: [
         { label: m.footerAbout, href: STUDIO_URL, external: true },
         { label: siteConfig.spadesAudioName, href: withReferral(siteConfig.spadesAudioUrl), external: true },
-        { label: content.privacy, href: "/privacy" },
-        { label: content.terms, href: "/terms" },
+        { label: content.privacy, href: localePath(locale, "/privacy") },
+        { label: content.terms, href: localePath(locale, "/terms") },
       ],
     },
   ];
@@ -107,6 +105,7 @@ export function Footer() {
             </span>
             <span className="sr-only"> {m.opensInNewTab}</span>
           </a>
+          <LanguagePicker className="mt-6" />
         </div>
 
         {columns.map((col) => (
@@ -158,17 +157,7 @@ export function Footer() {
             <Heart role="img" aria-label={m.footerLove} className="h-3.5 w-3.5 fill-orange-500 text-orange-500" />
             {m.footerMadeWithB}
           </p>
-          <div className="flex items-center gap-4">
-            <Link
-              href={languageHref}
-              hrefLang={zh ? "en" : "zh-Hans"}
-              lang={zh ? "en" : "zh-Hans"}
-              className="text-[13px] text-white/60 transition-colors duration-300 hover:text-white"
-            >
-              {m.languageLink}
-            </Link>
-            <ThemeSwitcher />
-          </div>
+          <ThemeSwitcher />
         </div>
       </div>
     </footer>

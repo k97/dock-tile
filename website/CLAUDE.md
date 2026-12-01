@@ -25,7 +25,9 @@ npx tsc --noEmit
 
 - `lib/config.ts` (version, download URL) is **CI-written on each release** — don't hand-bump it.
 - `lib/releases.ts` `getReleases()` fetches the `/release-notes` changelog from **GitHub Releases** (server-side, revalidated hourly) — the source of truth is each GitHub release's notes; there's no static list to maintain. To change what the site shows, edit the release on GitHub.
-- All user-facing copy goes through `lib/i18n.ts` (en-AU default) — never hardcode marketing strings.
+- All user-facing copy goes through `lib/i18n.ts` (English, en-AU default) or, for the seven other languages
+  (`/<code>` routes, `app/[lang]`), `lib/locales/<code>.ts` — never hardcode marketing strings. A copy
+  change touches all eight; see content-i18n.md "Locale model".
 - Changed a static asset but kept its filename? Bump its `?v=N` query param or caches serve the old file.
 - Assets load from the R2 CDN in prod (one bucket — never S3), `public/` in dev — route every `/assets/…` ref through `asset()` (`lib/assets.ts`), except the hero wallpapers (`HERO_BG`, same origin); see assets-cdn rule. New/changed files must also be uploaded to R2.
 - **Never name a design reference** (a site or app the look was taken from) in code, rules or commit messages — state the value and its reason; see development.md "Never store the name of a reference". That includes a quoted owner remark: a verbatim quote put one in a rule on 2026-11-22 (a diff review caught it) — paraphrase the reason.
@@ -67,7 +69,8 @@ No test suite. After changes:
 npm run lint
 npx tsc --noEmit
 npm run build
-npm run check:zh   # English copy vs docs/l10n/website-zh-Hans.md (the Chinese test pages)
+npm run check:locales   # all 7 languages' copy vs the English and their sheets docs/l10n/website-<code>.md (--write rewrites the sheets)
+npm run check:routes    # against `next start`: 8 languages x 5 pages: status, lang, canonical, hreflang, sitemap, JSON-LD
 ```
 
 Visual checks: never drive the user's own browser — use an isolated Chrome profile; headless

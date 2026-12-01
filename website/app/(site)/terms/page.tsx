@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
+import { languageAlternates } from "@/lib/nav";
 import { TermsContent } from "./terms-content";
 
 const title = `Terms of Use - ${siteConfig.appName}`;
@@ -9,7 +10,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/terms", languages: languageAlternates("/terms") },
   openGraph: {
     title,
     description,

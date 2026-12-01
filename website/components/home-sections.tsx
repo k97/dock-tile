@@ -947,8 +947,8 @@ export function PrivacySection() {
         })}
       </ul>
       <div className="mt-12 flex flex-wrap justify-center gap-3">
-        {/* The policy is English-only, on both locales */}
-        <Link href="/privacy" className={pill}>
+        {/* The policy exists in every language, with the English version prevailing (legal pages) */}
+        <Link href={localePath(locale, "/privacy")} className={pill}>
           {m.privacyPolicyLink}
           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>

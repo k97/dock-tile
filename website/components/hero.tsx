@@ -6,6 +6,7 @@ import { useLocale } from "@/components/locale-provider";
 import { siteConfig } from "@/lib/config";
 import { HERO_BG, HERO_BG_DARK } from "@/lib/assets";
 import { trackReleaseNotesClick } from "@/lib/analytics";
+import { usesWordSpaces } from "@/lib/locale-codes";
 import { DockDemo } from "@/components/dock-demo";
 import { DownloadActionButton } from "@/components/action-button";
 
@@ -99,8 +100,8 @@ export function DownloadMeta({ variant = "hero", released }: { variant?: "hero" 
   const date = released
     ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(released))
     : undefined;
-  // The Chinese copy puts no space between Chinese and Latin words (the app's style)
-  const sp = locale === "zh-Hans" ? "" : " ";
+  // The Chinese and Japanese copy puts no space between Chinese/Japanese and Latin words (the app's style)
+  const sp = usesWordSpaces(locale) ? " " : "";
   // wraps (centred) on the narrowest phones
   const row = "flex flex-wrap items-center justify-center gap-x-3 gap-y-1";
   return (

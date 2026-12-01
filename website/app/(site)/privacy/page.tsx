@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
+import { languageAlternates } from "@/lib/nav";
 import { PrivacyContent } from "./privacy-content";
 
 const title = `Privacy Policy - ${siteConfig.appName}`;
@@ -9,7 +10,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy", languages: languageAlternates("/privacy") },
   openGraph: {
     title,
     description,
