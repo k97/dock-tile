@@ -85,11 +85,14 @@
   "Happy Machines Company" as its subtitle and the owner's "K." badge above (`OwnerMark`, inline SVG from
   rkarthik.co with its green swapped for the Dock Tile logo's own orange (#FA491B, 50% opaque at the top to solid at the bottom, like its dome), glassy with `button-gloss`'s gradient and the 1 px `white/10` hairline; grey and dimmed at rest, and on hover it lights up like an LED (colour and an orange glow ramp up over 0.8 s, the gradient climbing from the bottom, and dim the same way on leave; two stacked copies, the colour one behind a full-height soft mask; a glow on the masked layer would be cut, so it sits on the wrapper);
   owner, 2026-12-01; the studio mark and tagline are gone) and, under that subtitle with a 24 px gap, the
-  **language picker** (`components/language-picker.tsx`, owner, 2026-12-01: a `<details>` pill, globe + the
-  current language in its own script, opening IN FLOW (not a popover: the footer's `overflow-hidden` would
-  clip it) a list of real links to this page in all eight languages via `languagePath()`, so it needs no JS
-  to follow and crawlers see it; Escape or an outside click closes it; the bottom bar's old
-  "简体中文 / English" link is gone), then three
+  **language picker** (`components/language-picker.tsx`, owner, 2026-12-01: shadcn's dropdown, Radix
+  `DropdownMenu`, on a pill with a globe and the current language in its own script. It renders in a PORTAL
+  outside the footer (whose `overflow-hidden` clips anything absolute inside it) and Radix flips it above the
+  pill when the page has no room below, so never hand-roll a disclosure or popover here: the first version, an
+  in-flow `<details>`, ignored the fold (owner, 2026-12-01). Items are real links to this page in all eight
+  languages via `languagePath()`; Radix mounts the menu only once opened, so the same links also sit in a
+  `<noscript>` list (no-JS visitors can switch, and the server HTML links every language for crawlers). The
+  bottom bar's old "简体中文 / English" link is gone), then three
   columns — **Dock Tile** (Features · Dock Lock · What's new · FAQ · Download), **Resources** (GitHub ·
   Request a feature · Report a bug · Contact), **Company** (About · Spades Audio · Privacy ·
   Terms) — then "© YYYY, Made with 🧡 for macOS" (lucide `Heart`, orange fill, accessible name
