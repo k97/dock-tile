@@ -136,7 +136,11 @@ FAQ + Dock Lock (like Chinese) or home only; the owner typed "all the pages". Th
 - Not run: the app's `MacOSFloorGuardTests` through Xcode (its patterns were checked against the four website
   files directly: each names only macOS 15); a `<head>`/`<main>` diff of the English routes (the English
   Privacy and Terms text diff was done); Safari/WebKit for the picker's `<summary>` marker.
-- Open: owner review on the dev server, then push on "push".
+- Pushed as 9095881 on 2026-12-01 (deployed). **Decision 8 and the in-flow amendment above are superseded
+  (owner feedback, 2026-12-02): the picker is shadcn's Radix `DropdownMenu`**, portal-rendered and
+  collision-aware (it flips above the pill near the fold); the links are also in a `<noscript>` list. The
+  in-flow `<details>` was chosen to dodge the footer's `overflow-hidden`; a portal does that without
+  ignoring the fold.
 
 ## Done means (verify, not write)
 
