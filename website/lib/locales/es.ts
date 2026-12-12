@@ -433,6 +433,12 @@ const content = {
         "De forma predeterminada, los tiles se ejecutan en Ghost mode (ocultos de Comando + Tab), que no admite menús contextuales. Activa Show in App Switcher para el tile y tendrás uno.",
     },
     {
+      slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
+      question: "¿Por qué una app que abro desde un tile aparece también en el Dock?",
+      answer:
+        "macOS da a cada app en ejecución su propio icono en el Dock, y solo la propia app puede desactivarlo, así que Dock Tile no puede ocultarlo. Algunas apps tienen en sus propios ajustes una opción para ocultar el icono del Dock o mostrarse solo en la barra de menús. Para que el icono salga del Dock al cerrar la app, desactiva “Mostrar las apps recientes y sugeridas en el Dock” en Ajustes del Sistema → Escritorio y Dock. GhostTile, una herramienta gratuita de terceros, puede ocultar el icono del Dock de una app modificando la app; entonces la app también desaparece de Comando + Tab y pierde su barra de menús, y el icono puede volver cuando abres de nuevo la app que ya está en ejecución.",
+    },
+    {
       slug: "how-do-i-uninstall-a-tile",
       question: "¿Cómo desinstalo un tile?",
       answer:

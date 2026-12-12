@@ -427,6 +427,12 @@ const content = {
         "Standardmäßig laufen Kacheln im Ghost-Modus (nicht im App-Umschalter, Befehlstaste-Tabulatortaste), der keine Kontextmenüs unterstützt. Aktiviere für die Kachel „Im App-Umschalter zeigen“, um eines zu erhalten.",
     },
     {
+      slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
+      question: "Warum erscheint eine App, die ich über eine Kachel öffne, auch im Dock?",
+      answer:
+        "macOS gibt jeder laufenden App ein eigenes Dock-Symbol, und nur die App selbst kann das abschalten. Dock Tile kann es deshalb nicht ausblenden. Manche Apps bieten in ihren eigenen Einstellungen eine Option, das Dock-Symbol auszublenden oder nur in der Menüleiste zu erscheinen. Damit das Symbol das Dock verlässt, sobald du die App beendest, deaktiviere „Vorgeschlagene und letzte Apps im Dock anzeigen“ unter Systemeinstellungen → Schreibtisch & Dock. GhostTile, ein kostenloses Tool eines Drittanbieters, kann das Dock-Symbol einer App ausblenden, indem es die App verändert; die App verschwindet dann auch aus dem App-Umschalter (Befehlstaste-Tabulatortaste) und verliert ihre Menüleiste, und das Symbol kann zurückkehren, wenn du die laufende App erneut öffnest.",
+    },
+    {
       slug: "how-do-i-uninstall-a-tile",
       question: "Wie deinstalliere ich eine Kachel?",
       answer:

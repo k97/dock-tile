@@ -426,6 +426,12 @@ const content = {
         "Par défaut, les tuiles fonctionnent en mode Ghost (masquées de Commande + Tab), qui ne prend pas en charge les menus contextuels. Activez « Afficher dans le sélecteur d’app » pour la tuile afin d’en obtenir un.",
     },
     {
+      slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
+      question: "Pourquoi une app ouverte depuis une tuile apparaît-elle aussi dans le Dock ?",
+      answer:
+        "macOS donne à chaque app en cours d’exécution sa propre icône dans le Dock, et seule l’app elle-même peut la désactiver : Dock Tile ne peut donc pas la masquer. Certaines apps proposent, dans leurs propres réglages, une option pour masquer l’icône du Dock ou n’apparaître que dans la barre des menus. Pour que l’icône quitte le Dock lorsque vous quittez l’app, désactivez « Afficher les apps suggérées et récentes dans le Dock » dans Réglages Système → Bureau et Dock. GhostTile, un outil tiers gratuit, peut masquer l’icône du Dock d’une app en modifiant l’app ; celle-ci disparaît alors aussi de Commande + Tab et perd sa barre des menus, et l’icône peut revenir lorsque vous rouvrez l’app déjà en cours d’exécution.",
+    },
+    {
       slug: "how-do-i-uninstall-a-tile",
       question: "Comment désinstaller une tuile ?",
       answer:

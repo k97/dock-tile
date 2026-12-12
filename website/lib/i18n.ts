@@ -540,6 +540,12 @@ export const localisedContent = {
           "By default, tiles run in Ghost mode (hidden from Command-Tab), which doesn't support context menus. Turn on Show in App Switcher for the tile to get one.",
       },
       {
+        slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
+        question: "Why does an app I open from a tile also show in the Dock?",
+        answer:
+          "macOS gives every running app its own Dock icon, and only the app itself can turn that off, so Dock Tile can't hide it. Some apps have a Hide Dock icon or menu bar only option in their own settings. To make the icon leave the Dock when you quit the app, turn off Show suggested and recent apps in Dock in System Settings → Desktop & Dock. GhostTile, a free third-party tool, can hide an app's Dock icon by modifying the app; the app then also leaves Command-Tab and loses its menu bar, and the icon can come back when you open the running app again.",
+      },
+      {
         slug: "how-do-i-uninstall-a-tile",
         question: "How do I uninstall a tile?",
         answer:
@@ -669,6 +675,12 @@ export const localisedContent = {
           "By default, tiles run in Ghost mode (hidden from Command-Tab), which doesn't support context menus. Turn on Show in App Switcher for the tile to get one.",
       },
       {
+        slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
+        question: "Why does an app I open from a tile also show in the Dock?",
+        answer:
+          "macOS gives every running app its own Dock icon, and only the app itself can turn that off, so Dock Tile can't hide it. Some apps have a Hide Dock icon or menu bar only option in their own settings. To make the icon leave the Dock when you quit the app, turn off Show suggested and recent apps in Dock in System Settings → Desktop & Dock. GhostTile, a free third-party tool, can hide an app's Dock icon by modifying the app; the app then also leaves Command-Tab and loses its menu bar, and the icon can come back when you open the running app again.",
+      },
+      {
         slug: "how-do-i-uninstall-a-tile",
         question: "How do I uninstall a tile?",
         answer:
@@ -796,6 +808,12 @@ export const localisedContent = {
         question: "Why doesn't right-clicking a tile show a menu?",
         answer:
           "By default, tiles run in Ghost mode (hidden from Command-Tab), which doesn't support context menus. Turn on Show in App Switcher for the tile to get one.",
+      },
+      {
+        slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
+        question: "Why does an app I open from a tile also show in the Dock?",
+        answer:
+          "macOS gives every running app its own Dock icon, and only the app itself can turn that off, so Dock Tile can't hide it. Some apps have a Hide Dock icon or menu bar only option in their own settings. To make the icon leave the Dock when you quit the app, turn off Show suggested and recent apps in Dock in System Settings → Desktop & Dock. GhostTile, a free third-party tool, can hide an app's Dock icon by modifying the app; the app then also leaves Command-Tab and loses its menu bar, and the icon can come back when you open the running app again.",
       },
       {
         slug: "how-do-i-uninstall-a-tile",

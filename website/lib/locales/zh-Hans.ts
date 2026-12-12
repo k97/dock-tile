@@ -418,6 +418,12 @@ const content = {
           "默认情况下，磁贴以Ghost mode（幽灵模式，不出现在Command-Tab中）运行，这种模式不支持快捷菜单。为该磁贴打开“在App切换器中显示”即可使用快捷菜单。",
       },
       {
+        slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
+        question: "为什么从磁贴打开的App也会出现在程序坞中？",
+        answer:
+          "macOS会为每个正在运行的App显示自己的程序坞图标，而且只有App自身才能关闭它，所以Dock Tile无法将其隐藏。有些App在自己的设置中提供隐藏程序坞图标或仅显示在菜单栏的选项。要让图标在退出App后离开程序坞，请在“系统设置”→“桌面与程序坞”中关闭“在程序坞中显示建议App和最近使用的App”。免费的第三方工具GhostTile可以通过修改App来隐藏其程序坞图标；这样App也会从Command-Tab中消失并失去菜单栏，而且再次打开正在运行的App时，图标可能会重新出现。",
+      },
+      {
         slug: "how-do-i-uninstall-a-tile",
         question: "如何卸载一个磁贴？",
         answer:

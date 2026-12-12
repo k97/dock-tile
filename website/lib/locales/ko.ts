@@ -438,6 +438,12 @@ const content = {
         "기본적으로 타일은 Command-Tab에서 숨겨지는 Ghost mode(고스트 모드)로 실행되는데, 이 모드는 단축 메뉴를 지원하지 않아요. 메뉴가 필요하면 그 타일에서 “Show in App Switcher”를 켜세요.",
     },
     {
+      slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
+      question: "타일에서 연 앱이 왜 Dock에도 표시되나요?",
+      answer:
+        "macOS는 실행 중인 모든 앱에 Dock 아이콘을 표시하고, 이를 끌 수 있는 것은 앱 자신뿐이에요. 그래서 Dock Tile은 아이콘을 숨길 수 없어요. 일부 앱은 자체 설정에 Dock 아이콘을 숨기거나 메뉴 막대에만 표시하는 옵션이 있어요. 앱을 종료할 때 아이콘이 Dock에서 사라지게 하려면 시스템 설정 → 데스크탑 및 Dock에서 “Dock에서 제안된 앱 및 최근 앱 보기”를 끄세요. 무료 타사 도구인 GhostTile은 앱을 수정해서 Dock 아이콘을 숨길 수 있어요. 그러면 앱이 Command-Tab에서도 사라지고 메뉴 막대도 없어지며, 실행 중인 앱을 다시 열면 아이콘이 다시 나타날 수 있어요.",
+    },
+    {
       slug: "how-do-i-uninstall-a-tile",
       question: "타일은 어떻게 제거하나요?",
       answer:

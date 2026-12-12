@@ -35,6 +35,7 @@ const FAQ_GROUPS = [
     "can-i-add-folders-to-a-tile",
     "whats-the-difference-between-grid-and-list-layout",
     "why-doesnt-right-click-show-a-context-menu",
+    "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
     "do-tiles-sync-across-macs",
     "how-do-i-back-up-my-tiles",
   ],

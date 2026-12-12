@@ -138,7 +138,7 @@
 - **/faq is grouped** (owner, 2026-11-24): Getting started · Using tiles · Dock Lock and displays ·
   Your Mac and removing it, headings from `marketing.faqGroups`, questions by slug in `FAQ_GROUPS`
   (`app/(site)/faq/faq-content.tsx`; a question in no group is not shown, with a dev-console warning). One
-  accordion across the groups; slugs, hash links and the FAQPage markup (all 19, `content.faq` order)
+  accordion across the groups; slugs, hash links and the FAQPage markup (all 20, `content.faq` order)
   are unchanged.
 - **Check every product claim against the app source before it ships** (`DockTile/`, read-only).
   On 2026-10-31 three plausible lines were false: "Drag apps in" (the popover only reorders; adding
