@@ -543,7 +543,7 @@ export const localisedContent = {
         slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
         question: "Why does an app I open from a tile also show in the Dock?",
         answer:
-          "macOS gives every running app its own Dock icon, and only the app itself can turn that off, so Dock Tile can't hide it. Some apps have a Hide Dock icon or menu bar only option in their own settings. To make the icon leave the Dock when you quit the app, turn off Show suggested and recent apps in Dock in System Settings → Desktop & Dock. GhostTile, a free third-party tool, can hide an app's Dock icon by modifying the app; the app then also leaves Command-Tab and loses its menu bar, and the icon can come back when you open the running app again.",
+          "macOS gives every running app its own Dock icon, and only the app itself can turn that off, so Dock Tile can't hide it. Some apps have a Hide Dock icon or menu bar only option in their own settings. To make the icon leave the Dock when you quit the app, turn off Show suggested and recent apps in Dock in System Settings → Desktop & Dock. GhostTile, a free third-party tool, can hide an app's Dock icon by modifying the app. That replaces the developer's signature, so the app can lose its saved logins (keychain) and iCloud access, and macOS may ask for its permissions again. The app also leaves Command-Tab and loses its menu bar, and the icon can come back when you open the running app again.",
       },
       {
         slug: "how-do-i-uninstall-a-tile",
@@ -678,7 +678,7 @@ export const localisedContent = {
         slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
         question: "Why does an app I open from a tile also show in the Dock?",
         answer:
-          "macOS gives every running app its own Dock icon, and only the app itself can turn that off, so Dock Tile can't hide it. Some apps have a Hide Dock icon or menu bar only option in their own settings. To make the icon leave the Dock when you quit the app, turn off Show suggested and recent apps in Dock in System Settings → Desktop & Dock. GhostTile, a free third-party tool, can hide an app's Dock icon by modifying the app; the app then also leaves Command-Tab and loses its menu bar, and the icon can come back when you open the running app again.",
+          "macOS gives every running app its own Dock icon, and only the app itself can turn that off, so Dock Tile can't hide it. Some apps have a Hide Dock icon or menu bar only option in their own settings. To make the icon leave the Dock when you quit the app, turn off Show suggested and recent apps in Dock in System Settings → Desktop & Dock. GhostTile, a free third-party tool, can hide an app's Dock icon by modifying the app. That replaces the developer's signature, so the app can lose its saved logins (keychain) and iCloud access, and macOS may ask for its permissions again. The app also leaves Command-Tab and loses its menu bar, and the icon can come back when you open the running app again.",
       },
       {
         slug: "how-do-i-uninstall-a-tile",
@@ -813,7 +813,7 @@ export const localisedContent = {
         slug: "why-does-an-app-i-open-from-a-tile-also-show-in-the-dock",
         question: "Why does an app I open from a tile also show in the Dock?",
         answer:
-          "macOS gives every running app its own Dock icon, and only the app itself can turn that off, so Dock Tile can't hide it. Some apps have a Hide Dock icon or menu bar only option in their own settings. To make the icon leave the Dock when you quit the app, turn off Show suggested and recent apps in Dock in System Settings → Desktop & Dock. GhostTile, a free third-party tool, can hide an app's Dock icon by modifying the app; the app then also leaves Command-Tab and loses its menu bar, and the icon can come back when you open the running app again.",
+          "macOS gives every running app its own Dock icon, and only the app itself can turn that off, so Dock Tile can't hide it. Some apps have a Hide Dock icon or menu bar only option in their own settings. To make the icon leave the Dock when you quit the app, turn off Show suggested and recent apps in Dock in System Settings → Desktop & Dock. GhostTile, a free third-party tool, can hide an app's Dock icon by modifying the app. That replaces the developer's signature, so the app can lose its saved logins (keychain) and iCloud access, and macOS may ask for its permissions again. The app also leaves Command-Tab and loses its menu bar, and the icon can come back when you open the running app again.",
       },
       {
         slug: "how-do-i-uninstall-a-tile",
